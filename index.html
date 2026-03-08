@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DIA DE LA MUJER</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+height:100vh;
+background:linear-gradient(180deg,#e6ccff,#d8b3ff);
+font-family:Arial, Helvetica, sans-serif;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+#main{
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+/* TITULO */
+
+h1{
+color:#4b0082;
+text-align:center;
+margin-bottom:40px;
+padding:0 20px;
+}
+
+/* LINEAS */
+
+.code{
+display:flex;
+gap:20px;
+margin-bottom:40px;
+}
+
+.box{
+width:55px;
+height:65px;
+border-bottom:4px solid #4b0082;
+text-align:center;
+font-size:42px;
+color:#4b0082;
+}
+
+/* TECLADO */
+
+.keypad{
+display:grid;
+grid-template-columns:repeat(3,80px);
+gap:20px;
+justify-content:center;
+margin-bottom:20px;
+}
+
+.key{
+background:#7b2cbf;
+color:white;
+width:80px;
+height:80px;
+border-radius:50%;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+user-select:none;
+font-size:22px;
+}
+
+.key span{
+font-size:14px;
+}
+
+.key:hover{
+background:#5a189a;
+}
+
+/* BOTONES */
+
+.delete{
+background:#ff4d6d;
+}
+
+.delete:hover{
+background:#e03150;
+}
+
+.send{
+background:#38b000;
+}
+
+.send:hover{
+background:#2b8a00;
+}
+
+/* MENSAJE FINAL */
+
+#mensaje{
+display:none;
+flex-direction:column;
+align-items:center;
+text-align:center;
+padding:20px;
+max-width:600px;
+}
+
+#tituloFinal{
+font-family:'Great Vibes', cursive;
+font-size:60px;
+color:#4b0082;
+opacity:0;
+}
+
+#textoFinal{
+margin-top:20px;
+font-size:22px;
+color:#4b0082;
+opacity:0;
+}
+
+/* ANIMACION */
+
+.fadeIn{
+animation:aparecer 2s forwards;
+}
+
+@keyframes aparecer{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* TERCER TEXTO */
+
+#tercerTexto{
+margin-top:25px;
+font-size:32px;
+font-family:'Dancing Script', cursive;
+color:#4b0082;
+opacity:0;
+}
+
+#clickAqui{
+margin-top:30px;
+font-size:20px;
+color:#4b0082;
+opacity:0;
+}
+
+#botonAmor{
+margin-top:10px;
+padding:12px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#7b2cbf;
+color:white;
+cursor:pointer;
+opacity:0;
+}
+
+#botonAmor:hover{
+background:#5a189a;
+}
+
+/* FOTO POLAROID */
+
+#fotoContainer{
+display:none;
+flex-direction:column;
+align-items:center;
+}
+
+.polaroid{
+background:white;
+padding:20px 20px 70px 20px;
+box-shadow:0 15px 35px rgba(0,0,0,0.35);
+border-radius:5px;
+transform:rotate(-2deg);
+}
+
+.polaroid video{
+width:320px;
+max-width:80vw;
+}
+
+.pieFoto{
+margin-top:15px;
+font-family:'Dancing Script', cursive;
+font-size:26px;
+color:#333;
+text-align:center;
+}
+
+/* CORAZONES */
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+overflow:hidden;
+z-index:-1;
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+font-size:24px;
+animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0);
+opacity:0.9;
+}
+100%{
+transform:translateY(-110vh);
+opacity:0;
+}
+}
+
+/* NOTIFICACION */
+
+#popupError{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.4);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:1000;
+}
+
+.popupContenido{
+background:white;
+padding:25px 40px;
+border-radius:15px;
+font-size:20px;
+color:#4b0082;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+animation:aparecer 0.5s;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="main">
+
+<h1>Ingresa el año en el que nos conocimos</h1>
+
+<div class="code">
+<div class="box"></div>
+<div class="box"></div>
+<div class="box"></div>
+<div class="box"></div>
+</div>
+
+<div class="keypad">
+
+<div class="key">1<span>💜</span></div>
+<div class="key">2<span>💜</span></div>
+<div class="key">3<span>💜</span></div>
+
+<div class="key">4<span>💜</span></div>
+<div class="key">5<span>💜</span></div>
+<div class="key">6<span>💜</span></div>
+
+<div class="key">7<span>💜</span></div>
+<div class="key">8<span>💜</span></div>
+<div class="key">9<span>💜</span></div>
+
+<div class="key delete">⌫</div>
+<div class="key">0<span>💜</span></div>
+<div class="key send">✔</div>
+
+</div>
+
+</div>
+
+<!-- MENSAJE -->
+
+<div id="mensaje">
+
+<div id="tituloFinal">Feliz día de la mujer 💜</div>
+
+<div id="textoFinal">
+Hoy 8 de marzo no celebro solo la maravillosa mujer que eres,
+si no lo valiente, fantástica, fuerte e inteligente que es cada día.
+Mi negra hermosa dentro de ti llevas una fuerza y luz
+que me llena de alegría mi vida y también inspira a los que la rodean.
+</div>
+
+<div id="tercerTexto">Ma vie, bonne journée 💜</div>
+
+<div id="clickAqui">Click Aquí</div>
+
+<button id="botonAmor">Je t'aime 💜</button>
+
+</div>
+
+<!-- VIDEO POLAROID -->
+
+<div id="fotoContainer">
+
+<div class="polaroid">
+
+<video id="videoAmor" autoplay muted playsinline controls>
+<source src="video.mp4" type="video/mp4">
+</video>
+
+<div class="pieFoto">Je t'aime ma vie 💜</div>
+
+</div>
+
+</div>
+
+<!-- CORAZONES -->
+
+<div class="hearts">
+<div class="heart" style="left:10%; animation-duration:8s; color:#6a0dad;">💜</div>
+<div class="heart" style="left:30%; animation-duration:10s; color:#7b2cbf;">💜</div>
+<div class="heart" style="left:50%; animation-duration:7s; color:#cdb4ff;">💜</div>
+<div class="heart" style="left:70%; animation-duration:9s; color:#6a0dad;">💜</div>
+<div class="heart" style="left:90%; animation-duration:11s; color:#cdb4ff;">💜</div>
+</div>
+
+<div id="popupError">
+<div class="popupContenido">
+Acuerdese por favor :)
+</div>
+</div>
+
+<script>
+
+let boxes=document.querySelectorAll(".box");
+let keys=document.querySelectorAll(".key");
+let index=0;
+
+keys.forEach(key=>{
+
+key.addEventListener("click",()=>{
+
+let value=key.textContent.trim();
+
+if(value==="⌫"){
+if(index>0){
+index--;
+boxes[index].textContent="";
+}
+}
+
+else if(value==="✔"){
+
+let code="";
+boxes.forEach(b=>code+=b.textContent);
+
+if(code==="2025"){
+
+document.getElementById("main").style.display="none";
+
+let mensaje=document.getElementById("mensaje");
+mensaje.style.display="flex";
+
+let titulo=document.getElementById("tituloFinal");
+let texto=document.getElementById("textoFinal");
+let tercer=document.getElementById("tercerTexto");
+let clickAqui=document.getElementById("clickAqui");
+let boton=document.getElementById("botonAmor");
+
+setTimeout(()=>{titulo.classList.add("fadeIn");},300);
+setTimeout(()=>{texto.classList.add("fadeIn");},2000);
+setTimeout(()=>{tercer.classList.add("fadeIn");},4000);
+setTimeout(()=>{
+clickAqui.classList.add("fadeIn");
+boton.classList.add("fadeIn");
+},5500);
+
+}else{
+
+let popup=document.getElementById("popupError");
+popup.style.display="flex";
+
+setTimeout(()=>{
+popup.style.display="none";
+},2000);
+
+}
+
+}
+
+else{
+
+if(index<boxes.length){
+boxes[index].textContent=value[0];
+index++;
+}
+
+}
+
+});
+
+});
+
+document.getElementById("botonAmor").addEventListener("click",function(){
+
+document.getElementById("mensaje").style.display="none";
+document.getElementById("fotoContainer").style.display="flex";
+
+let video=document.getElementById("videoAmor");
+video.play();
+
+});
+
+</script>
+
+</body>
+</html>
